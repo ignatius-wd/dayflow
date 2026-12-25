@@ -991,7 +991,7 @@ export function summarize(text: string, dueAt?: number, now = Date.now()): strin
     const keepsCase =
       /^(?:the|a|an|my|our|your|his|her|their|this|that|it|some)\b/i.test(object) ||
       people.some((name) => name.toLowerCase() === bareWord.toLowerCase()) ||
-      new RegExp(`[a-z,;:]\\s+${escapeRe(firstWord)}\\b`).test(clean)
+      new RegExp(`[a-z,;:]\s+${escapeRe(firstWord)}\b`).test(clean)
     if (!keepsCase) object = object.charAt(0).toLowerCase() + object.slice(1)
   }
 
